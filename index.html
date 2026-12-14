@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSUN Map Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="container">
+
+        <!-- Left side: instructions, questions and results -->
+        <div id="quiz-panel">
+            <h1>Map Quiz. Please double click on the map the location of:</h1>
+
+            <!-- Each question and its answer is added here by script.js -->
+            <div id="question-list"></div>
+
+            <!-- Final score shows here after all five questions -->
+            <div id="final-score"></div>
+
+            <!-- Colorblind mode toggle button -->
+            <button id="colorblind-btn" type="button">Colorblind Mode: Off</button>
+        </div>
+
+        <!-- Right side: the Google Map -->
+        <div id="map"></div>
+
+    </div>
+
+    <!-- Our game code. Loaded first so initMap exists when Google calls it. -->
+    <script src="script.js"></script>
+
+    <!-- API. -->
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAVA8Uhh54KnPvbKZGuYD8jG-1Hq-mRz1k&callback=initMap&loading=async">
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* ---------- Color variables ----------
+   Normal mode uses green for correct and red for wrong.
+   The colorblind class (added to <body> by the toggle button)
+   swaps them for blue and orange, which are easy to tell apart
+   for people with red-green colorblindness. */
+:root {
+    --correct-color: #3a8a3a;
+    --wrong-color: #e00000;
+}
+
+body.colorblind {
+    --correct-color: #0072b2;   /* blue */
+    --wrong-color: #d55e00;     /* orange */
+}
+
+/* ---------- Page layout ---------- */
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #e8dcbc;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#container {
+    display: flex;
+    gap: 40px;
+}
+
+#quiz-panel {
+    width: 340px;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    line-height: 1.2;
+}
+
+/* ---------- Questions and answers ---------- */
+.question {
+    background-color: #2e86c1;
+    color: #000000;
+    text-align: center;
+    font-size: 14px;
+    padding: 2px;
+    margin-top: 2px;
+}
+
+.answer {
+    text-align: center;
+    font-size: 14px;
+    padding: 2px;
+}
+
+/* Answer text colors come from the variables above,
+   so they change automatically in colorblind mode */
+.answer.correct {
+    color: var(--correct-color);
+}
+
+.answer.wrong {
+    color: var(--wrong-color);
+}
+
+/* ---------- Final score ---------- */
+#final-score {
+    font-size: 42px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ---------- Colorblind toggle button ---------- */
+#colorblind-btn {
+    margin-top: 20px;
+    padding: 8px 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ---------- Map ---------- */
+#map {
+    width: 600px;
+    height: 720px;
+}
