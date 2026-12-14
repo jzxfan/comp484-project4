@@ -1,4 +1,4 @@
-/* ---------- Color variables ----------
+/* Color variables
    Normal mode uses green for correct and red for wrong.
    The colorblind class (added to <body> by the toggle button)
    swaps them for blue and orange, which are easy to tell apart
@@ -13,7 +13,7 @@ body.colorblind {
     --wrong-color: #d55e00;     /* orange */
 }
 
-/* ---------- Page layout ---------- */
+/* Page layout */
 body {
     margin: 0;
     padding: 20px;
@@ -36,7 +36,7 @@ h1 {
     line-height: 1.2;
 }
 
-/* ---------- Questions and answers ---------- */
+/* Questions and answers */
 .question {
     background-color: #2e86c1;
     color: #000000;
@@ -62,7 +62,7 @@ h1 {
     color: var(--wrong-color);
 }
 
-/* ---------- Final score ---------- */
+/* Final score */
 #final-score {
     font-size: 42px;
     font-weight: bold;
@@ -70,8 +70,10 @@ h1 {
     margin-top: 20px;
 }
 
-/* ---------- Colorblind toggle button ---------- */
+/* Hard mode and colorblind toggle buttons */
+#hardmode-btn,
 #colorblind-btn {
+    display: block;   /* stacks the buttons on top of each other */
     margin-top: 20px;
     padding: 8px 14px;
     font-family: Georgia, "Times New Roman", serif;
@@ -79,7 +81,7 @@ h1 {
     cursor: pointer;
 }
 
-/* ---------- Map ---------- */
+/* Map */
 #map {
     width: 600px;
     height: 720px;

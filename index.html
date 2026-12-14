@@ -20,6 +20,9 @@
             <!-- Final score shows here after all five questions -->
             <div id="final-score"></div>
 
+            <!-- Hard mode toggle button -->
+            <button id="hardmode-btn" type="button">Hard Mode: Off</button>
+
             <!-- Colorblind mode toggle button -->
             <button id="colorblind-btn" type="button">Colorblind Mode: Off</button>
         </div>
@@ -29,10 +32,10 @@
 
     </div>
 
-    <!-- Our game code. Loaded first so initMap exists when Google calls it. -->
+    <!-- Game code. Loaded first so initMap exists when Google calls it. -->
     <script src="script.js"></script>
 
-    <!-- API. -->
+    <!-- Google Maps JavaScript API. Replace YOUR_API_KEY with your own key. -->
     <script async
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAVA8Uhh54KnPvbKZGuYD8jG-1Hq-mRz1k&callback=initMap&loading=async">
     </script>

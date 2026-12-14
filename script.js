@@ -1,11 +1,11 @@
-// CSUN Map Quiz - Comp 484 Project 4
+// Comp 484 Project 4
 // The user double clicks where they think each campus
 // location is. The correct area is drawn green if they
 // were right and red if they were wrong.
 
 // The five quiz locations. Each one is a JavaScript object
 // with a name and the bounds of its area on the map.
-// Bookstein Hall assigned by Oscar Marin
+// Bookstein Hall is the location assigned by the professor.
 var locations = [
     {
         name: "University Library",
@@ -35,6 +35,8 @@ var currentQuestion = 0;    // index of the location being asked
 var correctCount = 0;
 var incorrectCount = 0;
 var drawnRectangles = [];   // rectangles already shown on the map
+var hardMode = false;       // true when Hard Mode is turned on
+var HARD_MODE_SIZE = 0.75;  // hard mode boxes are 75% of normal size (25% smaller)
 
 
 // initMap is called by Google once the Maps API loads
@@ -59,7 +61,8 @@ function initMap() {
     // Listen for double clicks on the map
     map.addListener("dblclick", checkAnswer);
 
-    // Set up the colorblind toggle button
+    // Set up the hard mode and colorblind toggle buttons
+    document.getElementById("hardmode-btn").addEventListener("click", toggleHardMode);
     document.getElementById("colorblind-btn").addEventListener("click", toggleColorblind);
 
     // Ask the first question
@@ -85,9 +88,13 @@ function checkAnswer(event) {
     }
 
     var location = locations[currentQuestion];
+
+    // Get the box for this location (smaller if Hard Mode is on)
+    var bounds = getBounds(location);
+
     var area = new google.maps.LatLngBounds(
-        { lat: location.bounds.south, lng: location.bounds.west },
-        { lat: location.bounds.north, lng: location.bounds.east }
+        { lat: bounds.south, lng: bounds.west },
+        { lat: bounds.north, lng: bounds.east }
     );
 
     // Check whether the double click landed inside the area
@@ -102,7 +109,7 @@ function checkAnswer(event) {
     }
 
     // Show the correct area on the map in green or red
-    drawArea(location.bounds, isCorrect);
+    drawArea(bounds, isCorrect);
 
     // Move to the next question or end the game
     currentQuestion++;
@@ -147,6 +154,47 @@ function drawArea(bounds, isCorrect) {
 function showFinalScore() {
     document.getElementById("final-score").textContent =
         correctCount + " Correct, " + incorrectCount + " Incorrect";
+}
+
+
+// Hard mode
+
+// Returns the box for a location. In Hard Mode the box is
+// shrunk toward its center so it is 25% smaller each way.
+function getBounds(location) {
+    var b = location.bounds;
+
+    if (!hardMode) {
+        return b;
+    }
+
+    // Find the center of the box
+    var centerLat = (b.north + b.south) / 2;
+    var centerLng = (b.east + b.west) / 2;
+
+    // Half of the new (smaller) height and width
+    var halfHeight = (b.north - b.south) * HARD_MODE_SIZE / 2;
+    var halfWidth = (b.east - b.west) * HARD_MODE_SIZE / 2;
+
+    // Build the smaller box around the same center
+    return {
+        north: centerLat + halfHeight,
+        south: centerLat - halfHeight,
+        east: centerLng + halfWidth,
+        west: centerLng - halfWidth
+    };
+}
+
+// Runs when the Hard Mode button is clicked
+function toggleHardMode() {
+    hardMode = !hardMode;   // flip between true and false
+
+    var button = document.getElementById("hardmode-btn");
+    if (hardMode) {
+        button.textContent = "Hard Mode: On";
+    } else {
+        button.textContent = "Hard Mode: Off";
+    }
 }
 
 
